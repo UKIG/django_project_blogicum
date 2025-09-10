@@ -1,4 +1,7 @@
 {% extends 'base.html' %}
+{% block title %}
+    {{post.location}}.{{post.date}}
+{% endblock %}
 {% block content %}
 <div class="container py-5">
     <article>
@@ -14,7 +17,7 @@
             </li>
         </ul>
         <p>
-            {{post.text}}
+            {{post.text|linebreaks}}
         </p>
     </article>
 </div>

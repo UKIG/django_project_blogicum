@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.http import Http404
 
 posts = [
     {
@@ -45,8 +46,9 @@ posts = [
 
 
 def index(request):
+    sorted_posts = sorted(posts, key=lambda d: -d['id'])
     context = {
-        'posts': posts[::-1],
+        'posts': sorted_posts,
     }
     return render(request, 'blog/index.html', context)
 
@@ -61,7 +63,6 @@ def post_detail(request, id):
 
     # Если не нашли - 404
     if found_post is None:
-        from django.http import Http404
         raise Http404("Пост не найден")
 
     # Передаем найденный пост в контекст
